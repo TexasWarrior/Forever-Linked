@@ -1146,3 +1146,18 @@ if (customerSearch) {
     });
 
 }
+/*==================================================
+        LIVE INVENTORY SEARCH
+==================================================*/
+
+const inventorySearch = document.getElementById("inventorySearch");
+
+if (inventorySearch) {
+
+    inventorySearch.addEventListener("input", () => {
+
+        renderInventory();
+
+    });
+
+}
