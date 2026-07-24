@@ -1085,6 +1085,7 @@ function initializeCustomerModal(){
 /*==================================================
         SAVE CUSTOMER
 ==================================================*/
+document.getElementById("saveCustomer").addEventListener("click", saveCustomer);
 
 function saveCustomer(){
 
