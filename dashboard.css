@@ -2486,3 +2486,124 @@ body{
     margin:25px auto;
 
 }
+/*==================================================
+        CUSTOMER MODAL
+==================================================*/
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.65);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+}
+
+.modal-content{
+
+    width:420px;
+
+    max-width:92%;
+
+    background:#111111;
+
+    border:1px solid rgba(212,175,55,.30);
+
+    border-radius:18px;
+
+    padding:28px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.50);
+
+}
+
+.modal-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+.modal-header h2{
+
+    color:#D4AF37;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:2rem;
+
+}
+
+.modal-header button{
+
+    background:none;
+
+    border:none;
+
+    color:#ffffff;
+
+    font-size:1.2rem;
+
+    cursor:pointer;
+
+}
+
+.modal-body{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+.modal-body input,
+.modal-body select{
+
+    width:100%;
+
+    padding:14px;
+
+    border:1px solid rgba(212,175,55,.20);
+
+    background:#1a1a1a;
+
+    color:#ffffff;
+
+    border-radius:10px;
+
+    font-family:"Poppins",sans-serif;
+
+}
+
+.modal-body input:focus,
+.modal-body select:focus{
+
+    outline:none;
+
+    border-color:#D4AF37;
+
+    box-shadow:0 0 10px rgba(212,175,55,.20);
+
+}
+
+.modal-body .primary-btn{
+
+    margin-top:10px;
+
+}
