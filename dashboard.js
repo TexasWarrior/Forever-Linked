@@ -208,7 +208,21 @@ const search = document.getElementById("customerSearch").value.toLowerCase();
                 </span>
 
             </td>
+<td>
 
+    <button class="edit-btn" onclick="editCustomer(${customer.id})">
+
+        <i class="fas fa-pen"></i>
+
+    </button>
+
+    <button class="delete-btn" onclick="deleteCustomer(${customer.id})">
+
+        <i class="fas fa-trash"></i>
+
+    </button>
+
+</td>
         </tr>
 
         `;
