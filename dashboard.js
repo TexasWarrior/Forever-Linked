@@ -294,8 +294,52 @@ function initializeDashboard(){
 renderInventory();
 
 initializeCustomerModal();
-}
 
+initializeInventoryModal();
+}
+/*==================================================
+        INVENTORY MODAL
+==================================================*/
+
+function initializeInventoryModal(){
+
+    const openButton = document.getElementById("openInventoryModal");
+
+    const modal = document.getElementById("inventoryModal");
+
+    const closeButton = document.getElementById("closeInventoryModal");
+
+    if(openButton){
+
+        openButton.addEventListener("click",()=>{
+
+            modal.style.display="flex";
+
+        });
+
+    }
+
+    if(closeButton){
+
+        closeButton.addEventListener("click",()=>{
+
+            modal.style.display="none";
+
+        });
+
+    }
+
+    window.addEventListener("click",(event)=>{
+
+        if(event.target===modal){
+
+            modal.style.display="none";
+
+        }
+
+    });
+
+}
 /*==================================================
         GREETING
 ==================================================*/
