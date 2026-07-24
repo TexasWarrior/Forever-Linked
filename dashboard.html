@@ -2359,7 +2359,76 @@
 </footer>
 
 </main>
+<!--==================================================
+        ADD CUSTOMER MODAL
+===================================================-->
 
+<div class="modal" id="customerModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add Customer</h2>
+
+            <button id="closeCustomerModal">
+
+                <i class="fas fa-times"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Customer Name">
+
+            <input
+                type="text"
+                id="customerPhone"
+                placeholder="Phone Number">
+
+            <input
+                type="email"
+                id="customerEmail"
+                placeholder="Email">
+
+            <input
+                type="number"
+                id="customerPieces"
+                placeholder="Pieces Purchased">
+
+            <input
+                type="number"
+                id="customerSpent"
+                placeholder="Total Spent">
+
+            <select id="customerStatus">
+
+                <option>New</option>
+
+                <option>Returning</option>
+
+                <option>VIP</option>
+
+            </select>
+
+            <button
+                class="primary-btn"
+                id="saveCustomer">
+
+                Save Customer
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 <!--==================================================
                 JAVASCRIPT
 ===================================================-->
