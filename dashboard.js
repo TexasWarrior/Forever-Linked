@@ -890,3 +890,18 @@ function saveCustomer(){
     document.getElementById("customerModal").style.display = "none";
 
 }
+/*==================================================
+        LIVE CUSTOMER SEARCH
+==================================================*/
+
+const customerSearch = document.getElementById("customerSearch");
+
+if (customerSearch) {
+
+    customerSearch.addEventListener("input", () => {
+
+        renderCustomers();
+
+    });
+
+}
