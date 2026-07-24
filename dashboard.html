@@ -1207,13 +1207,13 @@
 
         </div>
 
-        <button class="primary-btn">
+        <button class="primary-btn" id="openInventoryModal">
 
-            <i class="fas fa-plus"></i>
+    <i class="fas fa-plus"></i>
 
-            Add Inventory
+    Add Inventory
 
-        </button>
+</button>
 
     </div>
 
@@ -2426,6 +2426,76 @@
     </div>
 
 </div>
+ <!--==================================================
+        ADD INVENTORY MODAL
+===================================================-->
+
+<div class="modal" id="inventoryModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add Inventory Item</h2>
+
+            <button id="closeInventoryModal">
+
+                <i class="fas fa-times"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <input
+                type="text"
+                id="inventoryItem"
+                placeholder="Item Name">
+
+            <input
+                type="text"
+                id="inventoryCategory"
+                placeholder="Category">
+
+            <input
+                type="text"
+                id="inventoryStock"
+                placeholder="Stock">
+
+            <input
+                type="text"
+                id="inventoryCost"
+                placeholder="Cost">
+
+            <input
+                type="text"
+                id="inventoryRetail"
+                placeholder="Retail">
+
+            <select id="inventoryStatus">
+
+                <option>In Stock</option>
+
+                <option>Low Stock</option>
+
+                <option>Reorder</option>
+
+            </select>
+
+            <button
+                class="primary-btn"
+                id="saveInventory">
+
+                Save Item
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>           
 <!--==================================================
                 JAVASCRIPT
 ===================================================-->
