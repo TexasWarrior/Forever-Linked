@@ -86,6 +86,85 @@ let customers = [
 
 ];
 /*==================================================
+        INVENTORY DATABASE
+==================================================*/
+
+let inventory = [
+
+    {
+
+        id: 1,
+
+        item: "Gold Filled Paperclip Chain",
+
+        category: "Chain",
+
+        stock: "18 ft",
+
+        cost: "$6.50 / ft",
+
+        retail: "$85 Bracelet",
+
+        status: "In Stock"
+
+    },
+
+    {
+
+        id: 2,
+
+        item: "Sterling Silver Chain",
+
+        category: "Chain",
+
+        stock: "12 ft",
+
+        cost: "$5.20 / ft",
+
+        retail: "$75 Bracelet",
+
+        status: "In Stock"
+
+    },
+
+    {
+
+        id: 3,
+
+        item: "Satellite Chain",
+
+        category: "Chain",
+
+        stock: "4 ft",
+
+        cost: "$7.25 / ft",
+
+        retail: "$95 Bracelet",
+
+        status: "Low Stock"
+
+    },
+
+    {
+
+        id: 4,
+
+        item: "Cow Skull Charm",
+
+        category: "Charm",
+
+        stock: "2",
+
+        cost: "$5.00",
+
+        retail: "$20",
+
+        status: "Reorder"
+
+    }
+
+];
+/*==================================================
         RENDER CUSTOMERS
 ==================================================*/
 
@@ -138,6 +217,51 @@ const search = document.getElementById("customerSearch").value.toLowerCase();
 
 }
 /*==================================================
+        RENDER INVENTORY
+==================================================*/
+
+function renderInventory(){
+
+    const table = document.querySelector(".inventory-table tbody");
+
+    if(!table) return;
+
+    table.innerHTML = "";
+
+    inventory.forEach(item=>{
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>${item.item}</td>
+
+            <td>${item.category}</td>
+
+            <td>${item.stock}</td>
+
+            <td>${item.cost}</td>
+
+            <td>${item.retail}</td>
+
+            <td>
+
+                <span class="badge ${item.status.toLowerCase().replace(/\s/g,"-")}">
+
+                    ${item.status}
+
+                </span>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+/*==================================================
         FOREVER LINKED DASHBOARD
 ==================================================*/
 document.addEventListener("DOMContentLoaded", () => {
@@ -167,8 +291,9 @@ function initializeDashboard(){
 
     renderCustomers();
 
-    initializeCustomerModal();
+renderInventory();
 
+initializeCustomerModal();
 }
 
 /*==================================================
