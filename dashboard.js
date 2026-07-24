@@ -86,6 +86,11 @@ let customers = [
 
 ];
 /*==================================================
+        EDIT TRACKER
+==================================================*/
+
+let editingCustomerId = null;
+/*==================================================
         INVENTORY DATABASE
 ==================================================*/
 
@@ -1156,6 +1161,28 @@ function deleteCustomer(id){
     customers = customers.filter(customer => customer.id !== id);
 
     renderCustomers();
+
+}
+/*==================================================
+        EDIT CUSTOMER
+==================================================*/
+
+function editCustomer(id){
+
+    const customer = customers.find(customer => customer.id === id);
+
+    if(!customer) return;
+
+    editingCustomerId = id;
+
+    document.getElementById("customerName").value = customer.name;
+    document.getElementById("customerPhone").value = customer.phone;
+    document.getElementById("customerEmail").value = customer.email;
+    document.getElementById("customerPieces").value = customer.pieces;
+    document.getElementById("customerSpent").value = customer.totalSpent;
+    document.getElementById("customerStatus").value = customer.status;
+
+    document.getElementById("customerModal").style.display = "flex";
 
 }
 /*==================================================
