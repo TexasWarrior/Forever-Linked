@@ -162,6 +162,8 @@ function initializeDashboard(){
 
     renderCustomers();
 
+    initializeCustomerModal();
+
 }
 
 /*==================================================
@@ -766,6 +768,49 @@ function animateProgressBars(){
                 element.style.width=bar.width;
 
             },200);
+
+        }
+
+    });
+
+}
+/*==================================================
+        CUSTOMER MODAL
+==================================================*/
+
+function initializeCustomerModal(){
+
+    const openButton = document.querySelector(".customers-section .primary-btn");
+
+    const modal = document.getElementById("customerModal");
+
+    const closeButton = document.getElementById("closeCustomerModal");
+
+    if(openButton){
+
+        openButton.addEventListener("click",()=>{
+
+            modal.style.display="flex";
+
+        });
+
+    }
+
+    if(closeButton){
+
+        closeButton.addEventListener("click",()=>{
+
+            modal.style.display="none";
+
+        });
+
+    }
+
+    window.addEventListener("click",(event)=>{
+
+        if(event.target===modal){
+
+            modal.style.display="none";
 
         }
 
