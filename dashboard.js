@@ -879,3 +879,20 @@ function saveCustomer(){
     renderCustomers();
 
 }
+    // Clear the form
+
+    document.getElementById("customerName").value = "";
+
+    document.getElementById("customerPhone").value = "";
+
+    document.getElementById("customerEmail").value = "";
+
+    document.getElementById("customerPieces").value = "";
+
+    document.getElementById("customerSpent").value = "";
+
+    document.getElementById("customerStatus").selectedIndex = 0;
+
+    // Close the modal
+
+    document.getElementById("customerModal").classList.remove("active");
