@@ -341,6 +341,71 @@ function initializeInventoryModal(){
 
 }
 /*==================================================
+        SAVE INVENTORY ITEM
+==================================================*/
+
+document.getElementById("saveInventory").addEventListener("click", saveInventory);
+
+function saveInventory(){
+
+    const item = document.getElementById("inventoryItem").value.trim();
+
+    const category = document.getElementById("inventoryCategory").value.trim();
+
+    const stock = document.getElementById("inventoryStock").value.trim();
+
+    const cost = document.getElementById("inventoryCost").value.trim();
+
+    const retail = document.getElementById("inventoryRetail").value.trim();
+
+    const status = document.getElementById("inventoryStatus").value;
+
+    if(!item){
+
+        alert("Please enter an item name.");
+
+        return;
+
+    }
+
+    const newItem = {
+
+        id: Date.now(),
+
+        item,
+
+        category,
+
+        stock,
+
+        cost,
+
+        retail,
+
+        status
+
+    };
+
+    inventory.push(newItem);
+
+    renderInventory();
+
+    document.getElementById("inventoryItem").value = "";
+
+    document.getElementById("inventoryCategory").value = "";
+
+    document.getElementById("inventoryStock").value = "";
+
+    document.getElementById("inventoryCost").value = "";
+
+    document.getElementById("inventoryRetail").value = "";
+
+    document.getElementById("inventoryStatus").selectedIndex = 0;
+
+    document.getElementById("inventoryModal").style.display = "none";
+
+}
+/*==================================================
         GREETING
 ==================================================*/
 
