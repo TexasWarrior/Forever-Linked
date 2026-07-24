@@ -817,3 +817,65 @@ function initializeCustomerModal(){
     });
 
 }
+/*==================================================
+        SAVE CUSTOMER
+==================================================*/
+
+document.getElementById("saveCustomer").addEventListener("click", saveCustomer);
+function saveCustomer(){
+
+    const name = document.getElementById("customerName").value.trim();
+
+    const phone = document.getElementById("customerPhone").value.trim();
+
+    const email = document.getElementById("customerEmail").value.trim();
+
+    const pieces = Number(document.getElementById("customerPieces").value);
+
+    const totalSpent = Number(document.getElementById("customerSpent").value);
+
+    const status = document.getElementById("customerStatus").value;
+
+    if(!name){
+
+        alert("Please enter the customer's name.");
+
+        return;
+
+    }
+
+    const today = new Date();
+
+    const lastVisit = today.toLocaleDateString("en-US",{
+
+        month:"long",
+
+        day:"numeric"
+
+    });
+
+    const newCustomer = {
+
+        id: Date.now(),
+
+        name,
+
+        phone,
+
+        email,
+
+        pieces,
+
+        totalSpent,
+
+        lastVisit,
+
+        status
+
+    };
+
+    customers.push(newCustomer);
+
+    renderCustomers();
+
+}
