@@ -2452,3 +2452,20 @@ body{
     transform:translateX(8px);
 
 }
+/*==================================================
+        PROGRESS BAR ANIMATION
+==================================================*/
+
+.progress,
+.progress-bar{
+
+    overflow:hidden;
+
+}
+
+.progress-fill,
+.progress{
+
+    transition:width 1.5s ease;
+
+}
