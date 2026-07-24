@@ -7,9 +7,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     initializeCharts();
 
+    setTimeout(() => {
+
+        animateProgressBars();
+
+    },800);
+
 });
-
-
 /*==================================================
         INITIALIZE
 ==================================================*/
@@ -561,16 +565,6 @@ function createAppointmentChart(){
 /*==================================================
         ANIMATE PROGRESS BARS
 ==================================================*/
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    setTimeout(() => {
-
-        animateProgressBars();
-
-    },800);
-
-});
 
 function animateProgressBars(){
 
