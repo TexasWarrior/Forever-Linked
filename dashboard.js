@@ -1,22 +1,26 @@
 /*==================================================
         FOREVER LINKED DASHBOARD
-        dashboard.js
 ==================================================*/
-
 document.addEventListener("DOMContentLoaded", () => {
 
     initializeDashboard();
 
+    initializeCharts();
+
 });
 
+
 /*==================================================
-        INITIALIZE DASHBOARD
+        INITIALIZE
 ==================================================*/
 
 function initializeDashboard(){
 
     updateGreeting();
+
     updateDate();
+
+    animateDashboardNumbers();
 
 }
 
@@ -59,7 +63,7 @@ function updateGreeting(){
 }
 
 /*==================================================
-        TODAY'S DATE
+        DATE
 ==================================================*/
 
 function updateDate(){
@@ -68,21 +72,565 @@ function updateDate(){
 
     const options = {
 
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric"
+        weekday:"long",
+        year:"numeric",
+        month:"long",
+        day:"numeric"
 
     };
 
     const formattedDate = today.toLocaleDateString("en-US", options);
 
-    const dateElement = document.getElementById("todayDate");
+    const date = document.getElementById("todayDate");
 
-    if(dateElement){
+    if(date){
 
-        dateElement.textContent = formattedDate;
+        date.textContent = formattedDate;
 
     }
+
+}
+
+/*==================================================
+        ANIMATED COUNTERS
+==================================================*/
+
+function animateValue(element,start,end,duration,prefix="",suffix=""){
+
+    let startTimestamp = null;
+
+    function step(timestamp){
+
+        if(!startTimestamp){
+
+            startTimestamp = timestamp;
+
+        }
+
+        const progress = Math.min((timestamp-startTimestamp)/duration,1);
+
+        const value = Math.floor(progress*(end-start)+start);
+
+        element.textContent = `${prefix}${value.toLocaleString()}${suffix}`;
+
+        if(progress < 1){
+
+            window.requestAnimationFrame(step);
+
+        }
+
+    }
+
+    window.requestAnimationFrame(step);
+
+}
+
+function animateDashboardNumbers(){
+
+    const stats=[
+
+        {
+            id:"todaySales",
+            start:0,
+            end:420,
+            prefix:"$"
+        },
+
+        {
+            id:"monthSales",
+            start:0,
+            end:6420,
+            prefix:"$"
+        },
+
+        {
+            id:"appointments",
+            start:0,
+            end:4
+        },
+
+        {
+            id:"customerCount",
+            start:0,
+            end:128
+        },
+
+        {
+            id:"inventoryValue",
+            start:0,
+            end:3245,
+            prefix:"$"
+        },
+
+        {
+            id:"monthlyExpenses",
+            start:0,
+            end:1187,
+            prefix:"$"
+        }
+
+    ];
+
+    stats.forEach(stat=>{
+
+        const element=document.getElementById(stat.id);
+
+        if(element){
+
+            animateValue(
+
+                element,
+
+                stat.start,
+
+                stat.end,
+
+                1800,
+
+                stat.prefix || "",
+
+                stat.suffix || ""
+
+            );
+
+        }
+
+    });
+
+}
+/*==================================================
+        CHARTS
+==================================================*/
+
+function initializeCharts(){
+
+    createRevenueChart();
+
+    createAppointmentChart();
+
+    createSalesBreakdownChart();
+
+}
+
+/*==================================================
+        MONTHLY REVENUE
+==================================================*/
+
+function createRevenueChart(){
+
+    const canvas = document.getElementById("revenueChart");
+
+    if(!canvas) return;
+
+    new Chart(canvas,{
+
+        type:"line",
+
+        data:{
+
+            labels:[
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May",
+                "Jun",
+                "Jul"
+            ],
+
+            datasets:[{
+
+                label:"Revenue",
+
+                data:[
+                    1800,
+                    2600,
+                    3400,
+                    3000,
+                    4200,
+                    5100,
+                    6420
+                ],
+
+                borderColor:"#D4AF37",
+
+                backgroundColor:"rgba(212,175,55,.12)",
+
+                fill:true,
+
+                tension:.35,
+
+                borderWidth:3,
+
+                pointRadius:5,
+
+                pointBackgroundColor:"#D4AF37"
+
+            }]
+
+        },
+
+        options:{
+
+            responsive:true,
+
+            plugins:{
+
+                legend:{
+
+                    labels:{
+
+                        color:"#ffffff"
+
+                    }
+
+                }
+
+            },
+
+            scales:{
+
+                x:{
+
+                    ticks:{
+
+                        color:"#cccccc"
+
+                    },
+
+                    grid:{
+
+                        color:"rgba(255,255,255,.05)"
+
+                    }
+
+                },
+
+                y:{
+
+                    ticks:{
+
+                        color:"#cccccc"
+
+                    },
+
+                    grid:{
+
+                        color:"rgba(255,255,255,.05)"
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+/*==================================================
+        SALES BREAKDOWN
+==================================================*/
+
+function createSalesBreakdownChart(){
+
+    const canvas = document.getElementById("salesBreakdown");
+
+    if(!canvas) return;
+
+    new Chart(canvas,{
+
+        type:"doughnut",
+
+        data:{
+
+            labels:[
+
+                "Bracelets",
+                "Anklets",
+                "Charms",
+                "Necklaces"
+
+            ],
+
+            datasets:[{
+
+                data:[
+
+                    52,
+                    23,
+                    15,
+                    10
+
+                ],
+
+                backgroundColor:[
+
+                    "#D4AF37",
+                    "#B88A2A",
+                    "#8A6A1F",
+                    "#444444"
+
+                ],
+
+                borderColor:"#111111",
+
+                borderWidth:2
+
+            }]
+
+        },
+
+        options:{
+
+            responsive:true,
+
+            cutout:"70%",
+
+            plugins:{
+
+                legend:{
+
+                    position:"bottom",
+
+                    labels:{
+
+                        color:"#ffffff",
+
+                        padding:20,
+
+                        font:{
+
+                            family:"Poppins",
+
+                            size:13
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+/*==================================================
+        WEEKLY APPOINTMENTS
+==================================================*/
+
+function createAppointmentChart(){
+
+    const canvas = document.getElementById("appointmentChart");
+
+    if(!canvas) return;
+
+    new Chart(canvas,{
+
+        type:"bar",
+
+        data:{
+
+            labels:[
+
+                "Mon",
+                "Tue",
+                "Wed",
+                "Thu",
+                "Fri",
+                "Sat",
+                "Sun"
+
+            ],
+
+            datasets:[{
+
+                label:"Appointments",
+
+                data:[
+
+                    4,
+                    6,
+                    3,
+                    7,
+                    5,
+                    9,
+                    2
+
+                ],
+
+                backgroundColor:[
+
+                    "#D4AF37",
+                    "#D4AF37",
+                    "#D4AF37",
+                    "#D4AF37",
+                    "#D4AF37",
+                    "#F4D35E",
+                    "#D4AF37"
+
+                ],
+
+                borderRadius:10,
+
+                borderSkipped:false,
+
+                maxBarThickness:40
+
+            }]
+
+        },
+
+        options:{
+
+            responsive:true,
+
+            maintainAspectRatio:false,
+
+            plugins:{
+
+                legend:{
+
+                    display:false
+
+                }
+
+            },
+
+            scales:{
+
+                x:{
+
+                    ticks:{
+
+                        color:"#cccccc",
+
+                        font:{
+
+                            family:"Poppins"
+
+                        }
+
+                    },
+
+                    grid:{
+
+                        display:false
+
+                    }
+
+                },
+
+                y:{
+
+                    beginAtZero:true,
+
+                    ticks:{
+
+                        color:"#cccccc",
+
+                        stepSize:2,
+
+                        font:{
+
+                            family:"Poppins"
+
+                        }
+
+                    },
+
+                    grid:{
+
+                        color:"rgba(255,255,255,.05)"
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+/*==================================================
+        ANIMATE PROGRESS BARS
+==================================================*/
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    setTimeout(() => {
+
+        animateProgressBars();
+
+    },800);
+
+});
+
+function animateProgressBars(){
+
+    const bars=[
+
+        {
+            selector:".revenue-progress",
+            width:"70%"
+        },
+
+        {
+            selector:".appointment-progress",
+            width:"80%"
+        },
+
+        {
+            selector:".inventory-progress",
+            width:"92%"
+        },
+
+        {
+            selector:".progress-fill.revenue",
+            width:"70%"
+        },
+
+        {
+            selector:".progress-fill.appointments",
+            width:"75%"
+        },
+
+        {
+            selector:".progress-fill.inventory",
+            width:"92%"
+        },
+
+        {
+            selector:".progress-fill.customers",
+            width:"64%"
+        }
+
+    ];
+
+    bars.forEach(bar=>{
+
+        const element=document.querySelector(bar.selector);
+
+        if(element){
+
+            element.style.width="0%";
+
+            setTimeout(()=>{
+
+                element.style.transition="width 1.5s ease";
+
+                element.style.width=bar.width;
+
+            },200);
+
+        }
+
+    });
 
 }
