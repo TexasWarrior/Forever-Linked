@@ -227,8 +227,15 @@ function renderInventory(){
     if(!table) return;
 
     table.innerHTML = "";
-
-    inventory.forEach(item=>{
+const search = document.getElementById("inventorySearch").value.toLowerCase();
+        
+    inventory
+    .filter(item =>
+        item.item.toLowerCase().includes(search) ||
+        item.category.toLowerCase().includes(search) ||
+        item.status.toLowerCase().includes(search)
+    )
+    .forEach(item=>{
 
         table.innerHTML += `
 
