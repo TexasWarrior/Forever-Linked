@@ -1140,13 +1140,16 @@ function saveCustomer(){
     renderCustomers();
 
     document.getElementById("customerName").value = "";
-    document.getElementById("customerPhone").value = "";
-    document.getElementById("customerEmail").value = "";
-    document.getElementById("customerPieces").value = "";
-    document.getElementById("customerSpent").value = "";
-    document.getElementById("customerStatus").selectedIndex = 0;
+document.getElementById("customerPhone").value = "";
+document.getElementById("customerEmail").value = "";
+document.getElementById("customerPieces").value = "";
+document.getElementById("customerSpent").value = "";
+document.getElementById("customerStatus").selectedIndex = 0;
 
-    document.getElementById("customerModal").style.display = "none";
+document.getElementById("customerModalTitle").textContent = "Add Customer";
+document.getElementById("saveCustomer").textContent = "Save Customer";
+
+document.getElementById("customerModal").style.display = "none";
 }
 /*==================================================
         DELETE CUSTOMER
@@ -1179,6 +1182,9 @@ function editCustomer(id){
     document.getElementById("customerPieces").value = customer.pieces;
     document.getElementById("customerSpent").value = customer.totalSpent;
     document.getElementById("customerStatus").value = customer.status;
+
+    document.getElementById("customerModalTitle").textContent = "Edit Customer";
+    document.getElementById("saveCustomer").textContent = "Update Customer";
 
     document.getElementById("customerModal").style.display = "flex";
 
