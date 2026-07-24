@@ -1086,8 +1086,6 @@ function initializeCustomerModal(){
         SAVE CUSTOMER
 ==================================================*/
 
-document.getElementById("saveCustomer").addEventListener("click", saveCustomer);
-
 function saveCustomer(){
 
     const name = document.getElementById("customerName").value.trim();
@@ -1098,11 +1096,8 @@ function saveCustomer(){
     const status = document.getElementById("customerStatus").value;
 
     if(!name){
-
         alert("Please enter the customer's name.");
-
         return;
-
     }
 
     const today = new Date();
@@ -1112,31 +1107,36 @@ function saveCustomer(){
         day:"numeric"
     });
 
-    const newCustomer = {
+    if(editingCustomerId){
 
-        id: Date.now(),
+        const customer = customers.find(c => c.id === editingCustomerId);
 
-        name,
+        customer.name = name;
+        customer.phone = phone;
+        customer.email = email;
+        customer.pieces = pieces;
+        customer.totalSpent = totalSpent;
+        customer.status = status;
+        customer.lastVisit = lastVisit;
 
-        phone,
+        editingCustomerId = null;
 
-        email,
+    } else {
 
-        pieces,
+        customers.push({
+            id: Date.now(),
+            name,
+            phone,
+            email,
+            pieces,
+            totalSpent,
+            lastVisit,
+            status
+        });
 
-        totalSpent,
-
-        lastVisit,
-
-        status
-
-    };
-
-    customers.push(newCustomer);
+    }
 
     renderCustomers();
-
-    // Clear the form
 
     document.getElementById("customerName").value = "";
     document.getElementById("customerPhone").value = "";
@@ -1145,10 +1145,7 @@ function saveCustomer(){
     document.getElementById("customerSpent").value = "";
     document.getElementById("customerStatus").selectedIndex = 0;
 
-    // Close the modal
-
     document.getElementById("customerModal").style.display = "none";
-
 }
 /*==================================================
         DELETE CUSTOMER
