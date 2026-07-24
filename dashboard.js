@@ -385,24 +385,27 @@ function createSalesBreakdownChart(){
             }]
 
         },
-
-        options:{
+         options:{
 
             responsive:true,
 
-            cutout:"70%",
+            maintainAspectRatio:true,
+
+            aspectRatio:1,
+
+            cutout:"68%",
 
             plugins:{
 
                 legend:{
 
-                    position:"bottom",
+                    position:"right",
 
                     labels:{
 
                         color:"#ffffff",
 
-                        padding:20,
+                        padding:18,
 
                         font:{
 
@@ -410,7 +413,11 @@ function createSalesBreakdownChart(){
 
                             size:13
 
-                        }
+                        },
+
+                        boxWidth:18,
+
+                        boxHeight:18
 
                     }
 
@@ -423,6 +430,7 @@ function createSalesBreakdownChart(){
     });
 
 }
+       
 /*==================================================
         WEEKLY APPOINTMENTS
 ==================================================*/
