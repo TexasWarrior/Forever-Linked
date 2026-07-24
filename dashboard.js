@@ -1146,6 +1146,19 @@ function saveCustomer(){
 
 }
 /*==================================================
+        DELETE CUSTOMER
+==================================================*/
+
+function deleteCustomer(id){
+
+    if(!confirm("Delete this customer?")) return;
+
+    customers = customers.filter(customer => customer.id !== id);
+
+    renderCustomers();
+
+}
+/*==================================================
         LIVE CUSTOMER SEARCH
 ==================================================*/
 
