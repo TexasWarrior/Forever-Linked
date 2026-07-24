@@ -96,9 +96,14 @@ function renderCustomers(){
     if(!table) return;
 
     table.innerHTML = "";
-
-    customers.forEach(customer=>{
-
+const search = document.getElementById("customerSearch").value.toLowerCase();
+   customers
+    .filter(customer =>
+        customer.name.toLowerCase().includes(search) ||
+        customer.phone.toLowerCase().includes(search) ||
+        customer.email.toLowerCase().includes(search)
+    )
+    .forEach(customer=>{
         table.innerHTML += `
 
         <tr>
