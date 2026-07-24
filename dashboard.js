@@ -822,18 +822,14 @@ function initializeCustomerModal(){
 ==================================================*/
 
 document.getElementById("saveCustomer").addEventListener("click", saveCustomer);
+
 function saveCustomer(){
 
     const name = document.getElementById("customerName").value.trim();
-
     const phone = document.getElementById("customerPhone").value.trim();
-
     const email = document.getElementById("customerEmail").value.trim();
-
     const pieces = Number(document.getElementById("customerPieces").value);
-
     const totalSpent = Number(document.getElementById("customerSpent").value);
-
     const status = document.getElementById("customerStatus").value;
 
     if(!name){
@@ -847,11 +843,8 @@ function saveCustomer(){
     const today = new Date();
 
     const lastVisit = today.toLocaleDateString("en-US",{
-
         month:"long",
-
         day:"numeric"
-
     });
 
     const newCustomer = {
@@ -878,21 +871,17 @@ function saveCustomer(){
 
     renderCustomers();
 
-}
     // Clear the form
 
     document.getElementById("customerName").value = "";
-
     document.getElementById("customerPhone").value = "";
-
     document.getElementById("customerEmail").value = "";
-
     document.getElementById("customerPieces").value = "";
-
     document.getElementById("customerSpent").value = "";
-
     document.getElementById("customerStatus").selectedIndex = 0;
 
     // Close the modal
 
-    document.getElementById("customerModal").classList.remove("active");
+    document.getElementById("customerModal").style.display = "none";
+
+}
