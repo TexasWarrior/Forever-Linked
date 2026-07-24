@@ -2371,69 +2371,47 @@
 <!--==================================================
         ADD CUSTOMER MODAL
 ===================================================-->
+<div class="modal-body">
 
-<div class="modal" id="customerModal">
+    <input
+        type="text"
+        id="customerName"
+        placeholder="Customer Name">
 
-    <div class="modal-content">
+    <input
+        type="text"
+        id="customerPhone"
+        placeholder="Phone Number">
 
-        <div class="modal-header">
+    <input
+        type="email"
+        id="customerEmail"
+        placeholder="Email">
 
-            <h2>Add Customer</h2>
+    <input
+        type="number"
+        id="customerPieces"
+        placeholder="Pieces Purchased">
 
-            <button id="closeCustomerModal">
+    <input
+        type="number"
+        id="customerSpent"
+        placeholder="Total Spent">
 
-                <i class="fas fa-times"></i>
+    <select id="customerStatus">
+        <option>New</option>
+        <option>Returning</option>
+        <option>VIP</option>
+    </select>
 
-            </button>
-
-        </div>
-
-        <div class="modal-body">
-
-          
-            <input
-                type="text"
-                id="customerPhone"
-                placeholder="Phone Number">
-
-            <input
-                type="email"
-                id="customerEmail"
-                placeholder="Email">
-
-            <input
-                type="number"
-                id="customerPieces"
-                placeholder="Pieces Purchased">
-
-            <input
-                type="number"
-                id="customerSpent"
-                placeholder="Total Spent">
-
-            <select id="customerStatus">
-
-                <option>New</option>
-
-                <option>Returning</option>
-
-                <option>VIP</option>
-
-            </select>
-
-            <button
-                class="primary-btn"
-                id="saveCustomer">
-
-                Save Customer
-
-            </button>
-
-        </div>
-
-    </div>
+    <button
+        class="primary-btn"
+        id="saveCustomer">
+        Save Customer
+    </button>
 
 </div>
+
  <!--==================================================
         ADD INVENTORY MODAL
 ===================================================-->
