@@ -1,4 +1,138 @@
 /*==================================================
+        CUSTOMER DATABASE
+==================================================*/
+
+let customers = [
+
+    {
+
+        id:1,
+
+        name:"Sarah Martin",
+
+        phone:"(806) 555-1234",
+
+        email:"sarah@email.com",
+
+        pieces:3,
+
+        totalSpent:245,
+
+        lastVisit:"July 15",
+
+        status:"VIP"
+
+    },
+
+    {
+
+        id:2,
+
+        name:"Emily Rogers",
+
+        phone:"(806) 555-8899",
+
+        email:"emily@email.com",
+
+        pieces:2,
+
+        totalSpent:160,
+
+        lastVisit:"July 10",
+
+        status:"Returning"
+
+    },
+
+    {
+
+        id:3,
+
+        name:"Jessica Taylor",
+
+        phone:"(806) 555-9012",
+
+        email:"jess@email.com",
+
+        pieces:1,
+
+        totalSpent:75,
+
+        lastVisit:"July 2",
+
+        status:"New"
+
+    },
+
+    {
+
+        id:4,
+
+        name:"Madison Lee",
+
+        phone:"(806) 555-4477",
+
+        email:"madison@email.com",
+
+        pieces:5,
+
+        totalSpent:520,
+
+        lastVisit:"July 12",
+
+        status:"VIP"
+
+    }
+
+];
+/*==================================================
+        RENDER CUSTOMERS
+==================================================*/
+
+function renderCustomers(){
+
+    const table = document.querySelector(".customer-table tbody");
+
+    if(!table) return;
+
+    table.innerHTML = "";
+
+    customers.forEach(customer=>{
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>${customer.name}</td>
+
+            <td>${customer.phone}</td>
+
+            <td>${customer.email}</td>
+
+            <td>${customer.pieces}</td>
+
+            <td>$${customer.totalSpent}</td>
+
+            <td>${customer.lastVisit}</td>
+
+            <td>
+
+                <span class="badge ${customer.status.toLowerCase()}">
+
+                    ${customer.status}
+
+                </span>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+/*==================================================
         FOREVER LINKED DASHBOARD
 ==================================================*/
 document.addEventListener("DOMContentLoaded", () => {
@@ -25,6 +159,8 @@ function initializeDashboard(){
     updateDate();
 
     animateDashboardNumbers();
+
+    renderCustomers();
 
 }
 
